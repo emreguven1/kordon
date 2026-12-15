@@ -1,29 +1,31 @@
 {
   "_aciklama": "Örnek kurallar. Toplayıcı bu dosyayı her turda yeniden okur; değişiklik için yeniden başlatma gerekmez. İş adları .service olmadan yazılır.",
-  "disk_alt_gb": {"veri-01:/veri": 100, "web-01:/": 10},
+  "disk_alt_gb": {"veri-01:/veri": 100, "toplama-01:/": 10, "toplama-01:/ham": 50},
   "disk_varsayilan_alt_gb": 20,
   "disk_kritik_gb": 5,
   "disk_dolma_gun": 7,
   "onemli_isler": {
-    "veri-01": {
-      "siparis-aktar": {"sahip": "veri", "alarm": true},
-      "stok-esitle": {"sahip": "veri", "alarm": true},
-      "rapor-gunluk": {"sahip": "veri", "alarm": true},
-      "arama-dizin": {"sahip": "arka uç", "alarm": true}
+    "toplama-01": {
+      "kaynak-cek": {"sahip": "veri", "alarm": true},
+      "belge-indir": {"sahip": "veri", "alarm": true}
     },
-    "web-01": {
-      "oturum-temizle": {"sahip": "arka uç", "alarm": false}
+    "veri-01": {
+      "ham-yukle": {"sahip": "veri", "alarm": true},
+      "eslestir": {"sahip": "veri", "alarm": true},
+      "donustur": {"sahip": "analitik", "alarm": true},
+      "ozellik-uret": {"sahip": "analitik", "alarm": true},
+      "arama-dizin": {"sahip": "arka uç", "alarm": false}
     }
   },
   "yedek_isler": {
-    "veri-01": {"pg-yedek": {}, "dosya-yedek": {}, "uzak-kopya": {}, "yedek-dogrula": {}},
-    "web-01": {"medya-yedek": {}}
+    "toplama-01": {"ham-arsiv": {}},
+    "veri-01": {"pg-yedek": {}, "dosya-yedek": {}, "uzak-kopya": {}, "yedek-dogrula": {}}
   },
   "bilinen_hatalar": [
     {"sunucu": "veri-01", "desen": "eski-aktarim*", "not": "yeni akışa geçildi, kaldırılacak"}
   ],
   "onay_dk": {"servis": 30, "disk": 10, "dolma": 60},
-  "bekleme_cikis": {"veri-01": {"fatura-al": {"kodlar": [3], "sinir_saat": 36, "not": "kaynak dosya bekleniyor"}}},
+  "bekleme_cikis": {"veri-01": {"dis-kaynak-al": {"kodlar": [3], "sinir_saat": 36, "not": "kaynak dosya bekleniyor"}}},
   "kalinti_gun": 3,
   "konteyner_haric": ["buildx_buildkit*"],
   "sertifika_gun": 14,
