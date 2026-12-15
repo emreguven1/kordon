@@ -1,0 +1,32 @@
+# Örnek kurulum. Toplayıcı salt okunur kökle, yetkisiz ve root olmayan bir konteynerde çalışır.
+# Portu yalnız özel ağ adresine (VPN / tailnet) bağlayın; panelde oturum açma yoktur.
+services:
+  kordon:
+    image: python:3.13-slim          # üretimde sürümü özetle (digest) sabitleyin
+    command: ["python", "-I", "-B", "/app/app.py"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TELEGRAM_CHAT_ID: ""            # boşsa alarmlar yalnız kayda yazılır
+      KALITE_SUNUCU: veri-01          # kalite sonucunu gönderen sunucu
+      ALARM_GECIKME: "120"
+    volumes:
+      - ./kordon:/app:ro              # bu depo
+      - ./ayar:/ayar:ro               # kurallar.json, repolar.json, github-ozet.json
+      - ./gizli:/gizli:ro             # telegram_token, kuma_api_key, github_token_*, sunucu_jetonlari.json (chmod 600)
+      - ./veri:/veri                  # kalıcı durum
+    ports:
+      - "10.8.0.1:8080:8080"
+    mem_limit: 256m
+    pids_limit: 64
+    restart: unless-stopped
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    volumes:
+      - ./kuma:/app/data
+    ports:
+      - "10.8.0.1:3001:3001"
+    restart: unless-stopped

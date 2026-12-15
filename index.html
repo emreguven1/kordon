@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F6"><title>Kordon · İzleme paneli</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/f/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f/mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/panel.css"><link rel="stylesheet" href="/rehber.css">
+<script defer src="/rehber.js"></script><script defer src="/panel.js"></script>
+</head>
+<body>
+<aside id="side">
+<a class="brand" href="#genel" aria-label="Kordon ana sayfa">
+<span class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22M7 5v19M14 5v19M21 5v19" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9.4l2.7 2.7L7 14.8l-2.7-2.7zM14 15.4l2.7 2.7-2.7 2.7-2.7-2.7zM21 7.4l2.7 2.7-2.7 2.7-2.7-2.7z" fill="#CC4A2B"/></svg><b>kordon</b></span>
+<span class="spaced">İZLEME</span></a>
+<nav id="nav"></nav>
+<footer><a class="guard" href="#nobet"><span id="tg"></span><div><strong>Bildirimler</strong><small id="watch">Telegram</small></div></a></footer>
+</aside>
+<div class="workspace">
+<header><a class="mlogo" href="#genel" aria-label="Kordon ana sayfa"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22M7 5v19M14 5v19M21 5v19" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9.4l2.7 2.7L7 14.8l-2.7-2.7zM14 15.4l2.7 2.7-2.7 2.7-2.7-2.7zM21 7.4l2.7 2.7-2.7 2.7-2.7-2.7z" fill="#CC4A2B"/></svg><b>kordon</b></a>
+<div class="crumb"><span>Kordon</span><b>/</b><i id="pageNo">01</i><b>//</b><strong id="title">Genel bakış</strong></div>
+<button id="search" aria-label="Panelde ara"></button>
+<button id="guideLaunch" aria-label="Panel rehberini aç" title="Panel rehberi (?)" disabled><span>Rehber</span></button>
+<span class="tele"><em>Bağlantı:</em><span id="live" role="status">Bağlanıyor</span></span><time id="clock"></time>
+<button class="icon" id="refresh" title="Şimdi yenile" aria-label="Şimdi yenile"></button>
+</header>
+<main><div id="warning" role="alert" hidden></div><div id="view"><section class="empty">Ölçümler alınıyor…</section></div></main>
+<div class="end" id="altbar"><span id="sys">SYS_STATUS · Bağlanıyor</span><span id="stamp"></span></div>
+</div>
+<nav id="tabbar" aria-label="Bölümler"></nav>
+<dialog id="detail" aria-label="Ayrıntı"><div id="content"></div></dialog>
+<dialog id="palette" aria-label="Hızlı arama"><div class="row"><input id="query" placeholder="Sayfa, sunucu, iş, konteyner veya repo ara…" autocomplete="off" aria-label="Ara"><button class="quiet" data-close>Esc</button></div><div id="results"></div></dialog>
+<dialog id="guide" aria-label="Panel rehberi"></dialog>
+<div id="tour" role="region" aria-label="Panel turu" hidden></div>
+</body></html>

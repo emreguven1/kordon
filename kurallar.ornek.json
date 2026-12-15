@@ -1,0 +1,34 @@
+{
+  "_aciklama": "Örnek kurallar. Toplayıcı bu dosyayı her turda yeniden okur; değişiklik için yeniden başlatma gerekmez. İş adları .service olmadan yazılır.",
+  "disk_alt_gb": {"veri-01:/veri": 100, "web-01:/": 10},
+  "disk_varsayilan_alt_gb": 20,
+  "disk_kritik_gb": 5,
+  "disk_dolma_gun": 7,
+  "onemli_isler": {
+    "veri-01": {
+      "siparis-aktar": {"sahip": "veri", "alarm": true},
+      "stok-esitle": {"sahip": "veri", "alarm": true},
+      "rapor-gunluk": {"sahip": "veri", "alarm": true},
+      "arama-dizin": {"sahip": "arka uç", "alarm": true}
+    },
+    "web-01": {
+      "oturum-temizle": {"sahip": "arka uç", "alarm": false}
+    }
+  },
+  "yedek_isler": {
+    "veri-01": {"pg-yedek": {}, "dosya-yedek": {}, "uzak-kopya": {}, "yedek-dogrula": {}},
+    "web-01": {"medya-yedek": {}}
+  },
+  "bilinen_hatalar": [
+    {"sunucu": "veri-01", "desen": "eski-aktarim*", "not": "yeni akışa geçildi, kaldırılacak"}
+  ],
+  "onay_dk": {"servis": 30, "disk": 10, "dolma": 60},
+  "bekleme_cikis": {"veri-01": {"fatura-al": {"kodlar": [3], "sinir_saat": 36, "not": "kaynak dosya bekleniyor"}}},
+  "kalinti_gun": 3,
+  "konteyner_haric": ["buildx_buildkit*"],
+  "sertifika_gun": 14,
+  "site_ardisik": 2,
+  "sessiz_saat": [23, 8],
+  "kritik_tekrar_saat": 6,
+  "gunluk_ozet_saat": 9
+}
