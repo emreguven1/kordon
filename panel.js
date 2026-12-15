@@ -105,15 +105,15 @@ function chart(data,unit,limit=4200){
  const x=t=>L+(W-L-12)*(t-series[0][0])/(series.at(-1)[0]-series[0][0]||1);
  const y=v=>B-(B-10)*(v-min)/(max-min);
  const id='g'+(++chartId);
- let body=`<defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#CC4A2B" stop-opacity=".13"/><stop offset="1" stop-color="#CC4A2B" stop-opacity="0"/></linearGradient></defs>`;
+ let body=`<defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#2DD4BF" stop-opacity=".22"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient></defs>`;
  for(let k=0;k<5;k++){
   const v=min+(max-min)*k/4;
-  body+=`<path d="M${L} ${y(v)}H${W-10}" stroke="${k?'#E5E3DC':'#141413'}" ${k?'stroke-dasharray="2 4"':''}/><text x="0" y="${y(v)+4}">${num(v)}</text>`;
+  body+=`<path d="M${L} ${y(v)}H${W-10}" stroke="${k?'#202B3C':'#334155'}" ${k?'stroke-dasharray="2 4"':''}/><text x="0" y="${y(v)+4}">${num(v)}</text>`;
  }
  const chunks=[[]];series.forEach((p,i)=>{if(i&&p[0]-series[i-1][0]>limit)chunks.push([]);chunks.at(-1).push(p)});
  for(const ch of chunks){
   const d=ch.map(([t,v],i)=>(i?'L':'M')+x(t)+' '+y(v)).join(' ');
-  body+=`<path d="${d} V${B} H${x(ch[0][0])} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#141413" stroke-linejoin="round" stroke-width="1.6"/>`;
+  body+=`<path d="${d} V${B} H${x(ch[0][0])} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#2DD4BF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>`;
  }
  const a=series[0][0],b=series.at(-1)[0];
  const ticks=W<500&&b-a>86400?2:4;
@@ -124,7 +124,7 @@ function chart(data,unit,limit=4200){
  series.forEach(([t,v],i)=>{
   const X=x(t),Y=y(v),label=`${date(t)} · ${num(v)} ${unit}`,tw=Math.round(label.length*6.5+18),dx=Math.min(W-tw-2,Math.max(2,X-tw/2)),dy=Y<53?Y+9:Y-37;
   const last=i===series.length-1;
-  body+=(last?`<path d="M${X} ${Y-5}l5 5-5 5-5-5z" fill="#CC4A2B"/>`:`<circle cx="${X}" cy="${Y}" r="1.5" fill="#141413"/>`)+`<g class="point" tabindex="0" opacity="0" aria-label="${esc(date(t))} ${num(v)} ${unit}"><rect x="${X-250/series.length}" y="0" width="${500/series.length+1}" height="130" fill="transparent"/><g pointer-events="none"><path d="M${X} 6V130" stroke="#CC4A2B"/><path d="M${X} ${Y-5}l5 5-5 5-5-5z" fill="#CC4A2B"/><rect x="${dx}" y="${dy}" width="${tw}" height="27" rx="2" fill="#141413"/><text class="tip" x="${dx+9}" y="${dy+18}">${esc(label)}</text></g></g>`;
+  body+=(last?`<circle cx="${X}" cy="${Y}" r="4.5" fill="#2DD4BF" stroke="#141B26" stroke-width="2"/>`:`<circle cx="${X}" cy="${Y}" r="1.8" fill="#2DD4BF"/>`)+`<g class="point" tabindex="0" opacity="0" aria-label="${esc(date(t))} ${num(v)} ${unit}"><rect x="${X-250/series.length}" y="0" width="${500/series.length+1}" height="130" fill="transparent"/><g pointer-events="none"><path d="M${X} 6V130" stroke="#2DD4BF" stroke-dasharray="3 3"/><circle cx="${X}" cy="${Y}" r="5" fill="#2DD4BF" stroke="#0B0F15" stroke-width="2"/><rect x="${dx}" y="${dy}" width="${tw}" height="27" rx="6" fill="#080B10" stroke="#2E3D54"/><text class="tip" x="${dx+9}" y="${dy+18}">${esc(label)}</text></g></g>`;
  });
  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Zaman serisi · ${unit}">${body}</svg></div>`;
 }
@@ -145,7 +145,7 @@ function overview(){
  const hour=+new Date().toLocaleString('en-GB',{hour:'2-digit',timeZone:'Europe/Istanbul'});
  const greet=hour<6?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar';
  const important=A.filter(a=>a.seviye!=='ozet').length,critical=A.filter(a=>a.seviye==='kritik').length;
- const headline=offline?'Bağlantı <em>kesildi.</em>':critical?`<em>${critical} kritik</em> alarm açık.`:important?`<em>${important} önemli</em> alarm açık.`:'Her şey <em class="ok">yolunda.</em>';
+ const headline=offline?'Bağlantı <em>kesildi.</em>':critical?`<em>${critical} kritik</em> alarm açık.`:important?`<em class="warn">${important} önemli</em> alarm açık.`:'Her şey <em class="ok">yolunda.</em>';
  const w=D.devir?.[8];
  const change=offline?'Son kayıt gösteriliyor.':w?`Son 8 saatte ${w.acilan} alarm açıldı, ${w.kapanan} alarm kapandı.`:'Değişim kaydı bekleniyor.';
  const worst=(...c)=>c.includes('bad')?'bad':c.includes('warn')?'warn':'ok';
@@ -157,7 +157,7 @@ function overview(){
  const healthy=S.filter(s=>serverState(s)==='ok').length,stale=S.filter(s=>s.bayat).length,low=need('disk')[0],cont=need('konteyner')[0];
  const techNote=!S.length?'Rapor bekleniyor':stale?stale+' sunucu rapor vermiyor':low?low+' disk eşiğin altında':cont?cont+' konteyner sorunlu':'Rapor, disk ve konteynerler iyi';
  return `<div class="hero"><div class="heroMain"><div class="heroLead">
- <div><div class="eyebrow">${greet} // ${esc(date(D.ts))} TRT</div><h1>${headline}</h1><p>${change}</p></div></div>
+ <div><div class="eyebrow">${greet} · ${esc(date(D.ts))} TRT</div><h1>${headline}</h1><p>${change}</p></div></div>
  <div class="heroActions row"><a class="btn" href="#devir">Ne değişti ${ic('arrow',16)}</a><button class="quiet" data-guide="open">Panel rehberi</button></div></div>${kordon()}</div>
  <div class="stats">${tile('isler','ok','Veri akışları',ok,jobs.length,dataNote,worst(jobs.length>ok?'warn':'ok',qbad?'bad':'ok',bbad?'warn':'ok'),'yedek')}
  ${tile('siteler','info','Siteler',D.siteler.hata?'—':up,T.length,siteNote,dead.length?'bad':care.length||!up||D.siteler.hata?'warn':'ok')}
@@ -176,16 +176,16 @@ function kordon(){
   ['YEDEK','yedek',flow('yedek')],
   ['KALİTE','kalite',(D.kalite?.liste||[]).map(x=>[x.ad,stateOf[x.durum]||'muted'])],
   ['ALARM','alarmlar',A.map(a=>[a.metin,lev[a.seviye][1]])]];
- const G=62,X0=31,Y=34,K0=53,ST=14,MAX=12;
+ const G=62,X0=31,Y=34,K0=54,ST=15,MAX=12;
  const W=X0*2+G*(cords.length-1),tall=Math.max(1,...cords.map(c=>Math.min(MAX,c[2].length)));
- const H=K0+ST*(tall-1)+(cords.some(c=>c[2].length>MAX)?26:12);
- const dia=(x,y,r,c)=>`<path class="k ${c}" d="M${x} ${y-r}l${r} ${r}-${r} ${r}-${r}-${r}z"/>`;
- let s=`<path class="cord" d="M3 ${Y}H${W-3}"/>`;
+ const H=K0+ST*(tall-1)+(cords.some(c=>c[2].length>MAX)?26:14);
+ const bead=(x,y,r,c)=>(c==='bad'?`<circle class="k-halo" cx="${x}" cy="${y}" r="${r+3.2}"/>`:'')+`<circle class="k ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+ let s=`<path class="cord" d="M6 ${Y}H${W-6}"/><circle class="cap" cx="6" cy="${Y}" r="2.2"/><circle class="cap" cx="${W-6}" cy="${Y}" r="2.2"/>`;
  cords.forEach(([label,route,items],i)=>{
   const x=X0+G*i,n=Math.min(items.length,MAX),good=items.filter(v=>v[1]==='ok').length;
   s+=`<text class="lbl" x="${x}" y="11">${label}</text><text class="cnt" x="${x}" y="24">${route==='alarmlar'?items.length+' açık':good+'/'+items.length}</text>`;
-  s+=`<path class="pend" d="M${x} ${Y}V${K0+ST*Math.max(n-1,0)+(n?9:2)}"/>`+dia(x,Y,4,'ink');
-  items.slice(0,MAX).forEach(([name,c],j)=>{s+=`<a href="#${route}" aria-label="${esc(label+' · '+name)}"><title>${esc(name)}</title>${dia(x,K0+ST*j,5.5,c)}</a>`});
+  s+=`<path class="pend" d="M${x} ${Y}V${K0+ST*Math.max(n-1,0)+(n?10:2)}"/>`+`<circle class="k ink" cx="${x}" cy="${Y}" r="3.4"/>`;
+  items.slice(0,MAX).forEach(([name,c],j)=>{s+=`<a href="#${route}" aria-label="${esc(label+' · '+name)}"><title>${esc(name)}</title>${bead(x,K0+ST*j,4.6,c)}</a>`});
   if(items.length>MAX)s+=`<text class="more" x="${x}" y="${K0+ST*MAX+4}">+${items.length-MAX}</text>`;
  });
  return `<figure class="kordon"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Durum kordonu: her düğüm bir kayıt">${s}</svg><figcaption><span><b>Durum kordonu</b></span><span class="ok"><i></i>İyi</span><span class="warn"><i></i>Dikkat</span><span class="bad"><i></i>Sorun</span><span class="info"><i></i>Bilgi</span></figcaption></figure>`;
@@ -244,7 +244,7 @@ function render(){
  const sec=sectionOf(page),no='0'+(sections.indexOf(sec)+1);
  $('title').innerHTML=esc(sec[0])+(sec[3].length>1?'<span class="tabn"> / '+esc(sec[3].find(([k])=>k===page)[1])+'</span>':'');document.title=names[page]+' · Kordon';
  $('pageNo').textContent=no;
- $('nav').innerHTML='<div class="grp"><label><i>//</i>Bölümler</label>'+sections.map((x,n)=>`<a href="#${x[3][0][0]}" ${x===sec?`class="current" aria-current="${x[3].length>1?'true':'page'}"`:''}><i>0${n+1}</i><span>${x[0]}</span>${chip(sectionNeed(x))}</a>`).join('')+'</div>';
+ $('nav').innerHTML='<div class="grp"><label>Bölümler</label>'+sections.map(x=>`<a href="#${x[3][0][0]}" ${x===sec?`class="current" aria-current="${x[3].length>1?'true':'page'}"`:''}>${ic(x[2],16)}<span>${x[0]}</span>${chip(sectionNeed(x))}</a>`).join('')+'</div>';
  $('tabbar').innerHTML=sections.map(x=>`<a href="#${x[3][0][0]}" ${x===sec?'class="current"':''}>${ic(x[2],20)}<span>${x[1]}</span>${chip(sectionNeed(x))}</a>`).join('');
  $('watch').textContent=D.sessiz?'Sessiz saatler':'Anında gönderim';
  status();
@@ -283,7 +283,7 @@ function render(){
 function status(){
  if(!D)return;
  const fresh=S.filter(s=>!s.bayat).length,crit=A.some(a=>a.seviye==='kritik');
- $('sys').innerHTML=`SYS_STATUS: <b class="${offline?'r':''}">${offline?'Çevrimdışı':'Canlı'}</b> // Sunucu <b class="${fresh<S.length?'r':''}">${fresh}/${S.length}</b> // Alarm <b class="${crit?'r':''}">${A.length}</b> // Son bildirim <b>${D.teslim?esc(ago(D.teslim)):'—'}</b>`;
+ $('sys').innerHTML=`DURUM: <b class="${offline?'r':'g'}">${offline?'Çevrimdışı':'Canlı'}</b> · Sunucu <b class="${fresh<S.length?'r':''}">${fresh}/${S.length}</b> · Alarm <b class="${crit?'r':''}">${A.length}</b> · Son bildirim <b>${D.teslim?esc(ago(D.teslim)):'—'}</b>`;
  $('stamp').innerHTML=`Son veri <b>${esc(date(D.ts))}</b> TRT`;
 }
 function openCard(id){
@@ -385,7 +385,7 @@ async function load(manual=false){
  }catch{
   offline=true;$('live').className='bad';$('live').textContent='Çevrimdışı';$('warning').hidden=false;
   $('warning').textContent=D?'Bağlantı kesildi. '+date(D.ts)+' tarihli son kayıt gösteriliyor.':'Panel verisi alınamadı. Ağ bağlantısını kontrol edip yenileyin.';
-  if(!D){view.innerHTML=empty('Yeniden bağlantı bekleniyor.');$('sys').textContent='SYS_STATUS: Çevrimdışı'}else if(page==='genel')render();else status();
+  if(!D){view.innerHTML=empty('Yeniden bağlantı bekleniyor.');$('sys').textContent='DURUM: Çevrimdışı'}else if(page==='genel')render();else status();
  }finally{clearTimeout(timer);loading=false;$('refresh').disabled=false}
 }
 $('refresh').innerHTML=ic('refresh',18);

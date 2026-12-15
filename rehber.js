@@ -55,7 +55,7 @@ function guideObservation(k){
 }
 function guideHead(title,close){
   return `<div class="guideTop">
-    <div class="grow"><span class="eyebrow">Rehber // Kordon</span><h2>${esc(title)}</h2></div>
+    <div class="grow"><span class="eyebrow">Rehber · Kordon</span><h2>${esc(title)}</h2></div>
     <button class="icon" aria-label="Kapat" data-guide="${close}">${ic('close')}</button></div>`;
 }
 function guideMatches(text){

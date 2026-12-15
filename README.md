@@ -6,7 +6,7 @@ Küçük bir veri ekibi için izleme paneli. Veri akışları, kalite kontroller
 
 ![Genel bakış](docs/genel.png)
 
-İşimiz veri. Her gün onlarca kaynaktan veri çeken, temizleyen, eşleştiren ve dışarı açan zamanlanmış işler çalışıyor, çoğu da gece. Asıl dert bir işin çökmesi değil; "başarılı" bitip eksik ya da yanlış veri bırakması. Kordon iki soruyu yan yana soruyor: iş çalıştı mı, ürettiği veri doğru mu?
+Her gün onlarca kaynaktan veri çeken, temizleyen, eşleştiren ve dışarı açan zamanlanmış işler çalışıyor, çoğu da gece. Asıl dert bir işin çökmesi değil; "başarılı" bitip eksik ya da yanlış veri bırakması. Kordon iki soruyu yan yana soruyor: iş çalıştı mı, ürettiği veri doğru mu?
 
 ## Ne izliyor
 
