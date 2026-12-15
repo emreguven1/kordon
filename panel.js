@@ -105,15 +105,15 @@ function chart(data,unit,limit=4200){
  const x=t=>L+(W-L-12)*(t-series[0][0])/(series.at(-1)[0]-series[0][0]||1);
  const y=v=>B-(B-10)*(v-min)/(max-min);
  const id='g'+(++chartId);
- let body=`<defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#2DD4BF" stop-opacity=".22"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient></defs>`;
+ let body=`<defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#1B4B9E" stop-opacity=".12"/><stop offset="1" stop-color="#1B4B9E" stop-opacity="0"/></linearGradient></defs>`;
  for(let k=0;k<5;k++){
   const v=min+(max-min)*k/4;
-  body+=`<path d="M${L} ${y(v)}H${W-10}" stroke="${k?'#202B3C':'#334155'}" ${k?'stroke-dasharray="2 4"':''}/><text x="0" y="${y(v)+4}">${num(v)}</text>`;
+  body+=`<path d="M${L} ${y(v)}H${W-10}" stroke="${k?'#D8DFE8':'#15212E'}" ${k?'stroke-dasharray="2 4"':''}/><text x="0" y="${y(v)+4}">${num(v)}</text>`;
  }
  const chunks=[[]];series.forEach((p,i)=>{if(i&&p[0]-series[i-1][0]>limit)chunks.push([]);chunks.at(-1).push(p)});
  for(const ch of chunks){
   const d=ch.map(([t,v],i)=>(i?'L':'M')+x(t)+' '+y(v)).join(' ');
-  body+=`<path d="${d} V${B} H${x(ch[0][0])} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#2DD4BF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>`;
+  body+=`<path d="${d} V${B} H${x(ch[0][0])} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#1B4B9E" stroke-linejoin="round" stroke-width="1.8"/>`;
  }
  const a=series[0][0],b=series.at(-1)[0];
  const ticks=W<500&&b-a>86400?2:4;
@@ -124,7 +124,7 @@ function chart(data,unit,limit=4200){
  series.forEach(([t,v],i)=>{
   const X=x(t),Y=y(v),label=`${date(t)} · ${num(v)} ${unit}`,tw=Math.round(label.length*6.5+18),dx=Math.min(W-tw-2,Math.max(2,X-tw/2)),dy=Y<53?Y+9:Y-37;
   const last=i===series.length-1;
-  body+=(last?`<circle cx="${X}" cy="${Y}" r="4.5" fill="#2DD4BF" stroke="#141B26" stroke-width="2"/>`:`<circle cx="${X}" cy="${Y}" r="1.8" fill="#2DD4BF"/>`)+`<g class="point" tabindex="0" opacity="0" aria-label="${esc(date(t))} ${num(v)} ${unit}"><rect x="${X-250/series.length}" y="0" width="${500/series.length+1}" height="130" fill="transparent"/><g pointer-events="none"><path d="M${X} 6V130" stroke="#2DD4BF" stroke-dasharray="3 3"/><circle cx="${X}" cy="${Y}" r="5" fill="#2DD4BF" stroke="#0B0F15" stroke-width="2"/><rect x="${dx}" y="${dy}" width="${tw}" height="27" rx="6" fill="#080B10" stroke="#2E3D54"/><text class="tip" x="${dx+9}" y="${dy+18}">${esc(label)}</text></g></g>`;
+  body+=(last?`<rect x="${X-4}" y="${Y-4}" width="8" height="8" rx="1" fill="#1B4B9E" stroke="#FFFFFF" stroke-width="1.5"/>`:`<circle cx="${X}" cy="${Y}" r="1.5" fill="#1B4B9E"/>`)+`<g class="point" tabindex="0" opacity="0" aria-label="${esc(date(t))} ${num(v)} ${unit}"><rect x="${X-250/series.length}" y="0" width="${500/series.length+1}" height="130" fill="transparent"/><g pointer-events="none"><path d="M${X} 6V130" stroke="#1B4B9E" stroke-dasharray="2 3"/><rect x="${X-4}" y="${Y-4}" width="8" height="8" rx="1" fill="#1B4B9E" stroke="#FFFFFF" stroke-width="1.5"/><rect x="${dx}" y="${dy}" width="${tw}" height="27" rx="2" fill="#15212E"/><text class="tip" x="${dx+9}" y="${dy+18}">${esc(label)}</text></g></g>`;
  });
  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Zaman serisi · ${unit}">${body}</svg></div>`;
 }
@@ -176,16 +176,19 @@ function kordon(){
   ['YEDEK','yedek',flow('yedek')],
   ['KALİTE','kalite',(D.kalite?.liste||[]).map(x=>[x.ad,stateOf[x.durum]||'muted'])],
   ['ALARM','alarmlar',A.map(a=>[a.metin,lev[a.seviye][1]])]];
- const G=62,X0=31,Y=34,K0=54,ST=15,MAX=12;
+ const G=62,X0=31,Y=34,K0=53,ST=14,MAX=12;
  const W=X0*2+G*(cords.length-1),tall=Math.max(1,...cords.map(c=>Math.min(MAX,c[2].length)));
  const H=K0+ST*(tall-1)+(cords.some(c=>c[2].length>MAX)?26:14);
- const bead=(x,y,r,c)=>(c==='bad'?`<circle class="k-halo" cx="${x}" cy="${y}" r="${r+3.2}"/>`:'')+`<circle class="k ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
- let s=`<path class="cord" d="M6 ${Y}H${W-6}"/><circle class="cap" cx="6" cy="${Y}" r="2.2"/><circle class="cap" cx="${W-6}" cy="${Y}" r="2.2"/>`;
+ const tie=(x,y,c)=>{
+  const w=c==='bad'?15:11,h=c==='bad'?6.5:5.5;
+  return (c==='bad'?`<rect class="k-mark" x="${x-w/2-3}" y="${y-h/2-2.5}" width="${w+6}" height="${h+5}" rx="1.5"/>`:'')+`<rect class="k ${c}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="1.2"/>`;
+ };
+ let s=`<path class="cord" d="M4 ${Y}H${W-4}"/>`;
  cords.forEach(([label,route,items],i)=>{
   const x=X0+G*i,n=Math.min(items.length,MAX),good=items.filter(v=>v[1]==='ok').length;
   s+=`<text class="lbl" x="${x}" y="11">${label}</text><text class="cnt" x="${x}" y="24">${route==='alarmlar'?items.length+' açık':good+'/'+items.length}</text>`;
-  s+=`<path class="pend" d="M${x} ${Y}V${K0+ST*Math.max(n-1,0)+(n?10:2)}"/>`+`<circle class="k ink" cx="${x}" cy="${Y}" r="3.4"/>`;
-  items.slice(0,MAX).forEach(([name,c],j)=>{s+=`<a href="#${route}" aria-label="${esc(label+' · '+name)}"><title>${esc(name)}</title>${bead(x,K0+ST*j,4.6,c)}</a>`});
+  s+=`<path class="pend" d="M${x} ${Y}V${K0+ST*Math.max(n-1,0)+(n?9:2)}"/><path class="tick" d="M${x} ${Y-3.5}v7"/>`;
+  items.slice(0,MAX).forEach(([name,c],j)=>{s+=`<a href="#${route}" aria-label="${esc(label+' · '+name)}"><title>${esc(name)}</title>${tie(x,K0+ST*j,c)}</a>`});
   if(items.length>MAX)s+=`<text class="more" x="${x}" y="${K0+ST*MAX+4}">+${items.length-MAX}</text>`;
  });
  return `<figure class="kordon"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Durum kordonu: her düğüm bir kayıt">${s}</svg><figcaption><span><b>Durum kordonu</b></span><span class="ok"><i></i>İyi</span><span class="warn"><i></i>Dikkat</span><span class="bad"><i></i>Sorun</span><span class="info"><i></i>Bilgi</span></figcaption></figure>`;
@@ -244,7 +247,7 @@ function render(){
  const sec=sectionOf(page),no='0'+(sections.indexOf(sec)+1);
  $('title').innerHTML=esc(sec[0])+(sec[3].length>1?'<span class="tabn"> / '+esc(sec[3].find(([k])=>k===page)[1])+'</span>':'');document.title=names[page]+' · Kordon';
  $('pageNo').textContent=no;
- $('nav').innerHTML='<div class="grp"><label>Bölümler</label>'+sections.map(x=>`<a href="#${x[3][0][0]}" ${x===sec?`class="current" aria-current="${x[3].length>1?'true':'page'}"`:''}>${ic(x[2],16)}<span>${x[0]}</span>${chip(sectionNeed(x))}</a>`).join('')+'</div>';
+ $('nav').innerHTML='<div class="grp"><label>Bölümler</label>'+sections.map((x,n)=>`<a href="#${x[3][0][0]}" ${x===sec?`class="current" aria-current="${x[3].length>1?'true':'page'}"`:''}><i>0${n+1}</i><span>${x[0]}</span>${chip(sectionNeed(x))}</a>`).join('')+'</div>';
  $('tabbar').innerHTML=sections.map(x=>`<a href="#${x[3][0][0]}" ${x===sec?'class="current"':''}>${ic(x[2],20)}<span>${x[1]}</span>${chip(sectionNeed(x))}</a>`).join('');
  $('watch').textContent=D.sessiz?'Sessiz saatler':'Anında gönderim';
  status();
